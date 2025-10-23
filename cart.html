@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet"  href="cart.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Page</title>
+  <script>
+    function checkLoginStatus(action, product, price) {
+      console.log("Checking login status..."); // Debugging line
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'check_login.php', true);
+      xhr.onload = function() {
+        console.log("Response received:", this.responseText); // Debugging line
+        if (this.status === 200 && this.responseText.trim() === 'logged_in') {
+          if (action === 'payment') {
+            window.location.href = 'payment1.html';
+          } else if (action === 'addToCart') {
+            addToCart(product, price);
+          }
+        } else {
+          alert('Please log in to continue.');
+          window.location.href = 'login2.php';
+        }
+      };
+      xhr.onerror = function() {
+        console.error("An error occurred during the AJAX request.");
+      };
+      xhr.send();
+    }
+
+    function addToCart(product, price) {
+      alert('Added ' + product + ' to the cart at price Rs.' + price);
+    }
+
+
+
+    // Function to calculate the total sum of prices in the cart
+    function calculateTotal() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var total = 0;
+
+      // Iterate through the cart and calculate the total
+      for (var i = 0; i < cart.length; i++) {
+        total += cart[i].price * cart[i].quantity;
+      }
+
+      // Display the total in the HTML element with id 'total'
+      document.getElementById('total').innerHTML = 'Total: Rs.' + total.toFixed(2);
+    }
+
+    // Function to display the cart items in the table
+    function displayCart() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var tableBody = document.getElementById('cart-table-body');
+
+      // Clear existing rows from the table
+      tableBody.innerHTML = '';
+
+      // Populate the table with cart data
+      for (var i = 0; i < cart.length; i++) {
+        var row = tableBody.insertRow(-1);
+        var cell1 = row.insertCell(0);
+        var cell2 = row.insertCell(1);
+        var cell3 = row.insertCell(2);
+        var cell4 = row.insertCell(3);
+
+        cell1.innerHTML = cart[i].name;
+        cell2.innerHTML = 'Rs.' + cart[i].price.toFixed(2);
+        cell3.innerHTML = cart[i].quantity;
+
+        // Create a button to remove the item from the cart
+        var removeButton = document.createElement('button');
+        removeButton.innerText = 'Remove';
+        removeButton.onclick = function() {
+          // Get the row index
+          var rowIndex = this.parentNode.parentNode.rowIndex;
+
+          // Remove the item from the cart array
+          cart.splice(rowIndex - 1, 1);
+
+          // Save the updated cart data to local storage
+          localStorage.setItem('cart', JSON.stringify(cart));
+
+          // Refresh the display
+          displayCart();
+          calculateTotal();
+          updateCartCount(); // Update the cart count after removing an item
+        };
+
+        cell4.appendChild(removeButton);
+      }
+
+      // Calculate and display the total sum
+      calculateTotal();
+    }
+
+    // Function to update the cart count
+    function updateCartCount() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var cartCount = cart.length; // Get the count of items in the cart
+      document.querySelector('.cart-count').innerText = cartCount;
+    }
+
+    // Display the cart on page load
+    window.onload = function() {
+      displayCart();
+      updateCartCount(); // Update the cart count on page load
+    };
+  </script>
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin: 20px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    #total {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    .cart-icon {
+      position: relative;
+      display: inline-block;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -25px;
+      right: -1px;
+      
+      color: white;
+      border-radius: 50%;
+      padding: 5px;
+      font-size: 20px;
+    }
+
+    .services {
+    width: 100%;
+    height: auto;
+    margin: 2px 0;
+  }
+  
+  .services .services_box {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    transform: translate(1%, 40%);
+  }
+  
+  .services .services_box .services_card {
+    display: flex; /* Add flex display */
+    flex-direction: row; /* Align icon and text horizontally */
+    align-items: center; /* Center items vertically */
+    text-align: center;
+    width: 200px;
+    height: 100px;
+    box-shadow: 0 0 8px #a12222;
+    padding: 10px 1px;
+  }
+  .services .services_box .services_card:hover {
+    box-shadow: 0 0 15px #a12222; /* Change box-shadow on hover */
+  }
+  .services .services_box .services_card i {
+    color: #5a1313;
+    font-size: 45px;
+    margin-right: 10px; /* Add spacing between icon and text */
+  }
+  
+  .services .services_box .services_card h4 {
+    margin: 0; /* Remove default margin */
+  }
+  
+  .moving-images {
+    display: flex;
+    overflow: hidden;
+    width: 100%; /* Adjust width as needed */
+}
+
+.moving-images img {
+    flex-shrink: 0; /* Prevent images from shrinking */
+    width: 10%; /* Set the width of each image to 10% of the container's width */
+    animation: moveImages 5s linear infinite; /* Adjust animation duration */
+}
+
+@keyframes moveImages {
+    0% {
+        transform: translateX(0); /* Start from left edge */
+    }
+    100% {
+        transform: translateX(-100%); /* Move images to the left edge */
+    }
+}
+
+
+
+footer {
+  display: flex;
+  flex-direction: column;
+  background-color:#5b1320;
+  align-items: center;
+  color: white;
+
+}
+
+.footer1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  margin-top: 15px;
+}
+.social-media {
+  display: flex;
+  justify-content: center;
+  color: white;
+  flex-wrap: wrap;
+}
+.social-media a {
+  color: white;
+  margin: 20px;
+  border-radius: 5px;
+  margin-top: 10px;
+  color: white;
+}
+.social-media a:nth-child(1):hover ion-icon {
+  color: rgb(60, 53, 244); /* Change color for Facebook */
+  transform: translateY(5px);
+}
+
+.social-media a:nth-child(2):hover ion-icon {
+  color: rgb(87, 87, 246); /* Change color for LinkedIn */
+  transform: translateY(5px);
+}
+
+.social-media a:nth-child(3):hover ion-icon {
+  color: #ee3b3b; /* Change color for YouTube */
+  transform: translateY(5px);
+}
+
+.social-media a:nth-child(4):hover ion-icon {
+  color: #ee37c3; /* Change color for Instagram */
+  transform: translateY(5px);
+}
+
+.social-media a:nth-child(5):hover ion-icon {
+  color: #009dfe; /* Change color for Twitter */
+  transform: translateY(5px);
+}
+.social-media a ion-icon {
+color: white;
+background-color:#5B1320;
+font-size: 30px;
+}
+
+.footer2 {
+  display: flex;
+  width: 100%;
+  justify-content: space-evenly;
+  align-items: center;
+  text-decoration: none;
+  flex-wrap: wrap;
+  
+}
+.footer0 {
+  font-weight: 1200;
+  transition-duration: 1s;
+ 
+}
+.footer0:hover {
+  color: rgb(243, 168, 7);
+}
+.footer2 .heading {
+  font-weight: 900;
+  font-size: 18px;
+}
+.footer3 {
+  margin-top: 60px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.footer2 .heading:hover {
+  color: rgb(243, 168, 7);
+}
+.footer2 .div:hover {
+  transform: scale(1.05);
+}
+.footer3 h4 {
+  margin: 0 10px;
+  color:#e6d9d9;
+}
+.footer2 div {
+  margin: 10px;
+}
+.menu {
+  visibility: hidden;
+}
+.heading1 .ham:active {
+  color: red;
+}
+.items {
+  overflow: hidden;
+}
+.ham,
+.close {
+  cursor: pointer;
+}
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000; /* Ensures the header stays on top of other content */
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100px;
+    width: 100%;
+    background: #5B1320;
+  }
+  .heading ul {
+      display: flex;
+    }
+    
+    .logo a {
+      color: white;
+      transition-duration: 1s;
+      font-weight: 10;
+      float:left; /* Float the text to the left */
+      margin-top: 5px; /* Adjust the top margin if needed */
+      margin-right: 200px;
+    }
+    .logo a:hover {
+      color:rgb(223, 106, 106);
+      transition-duration: 1s;
+    }
+    .heading ul li {
+      list-style: none;
+    }
+    .heading ul li a {
+      margin: 5px;
+      text-decoration: none;
+      color: rgb(90, 86, 86);
+      font-weight: 500;
+      position: relative;
+      color: white;
+      margin: 2px 14px;
+      font-size: 15px;}
+      .heading ul li a:active {
+    color: rgb(64, 15, 15);
+  }
+  .heading ul li a:hover {
+    color: rgb(243, 58, 114);
+    transition-duration: 1s;
+  }
+  
+  .heading ul li a::before {
+    content: "";
+    height: 2px;
+    width: 0px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-color: rgb(71, 43, 43);
+    transition-duration: 1s;
+  }
+  .heading ul li a:hover::before {
+    width: 100%;
+    transition-duration: 1s;
+    background-color: rgb(243, 168, 7);
+  }
+  
+  .logo a {
+    color: white;
+    font-size: 25px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-right: 350px;
+  }
+ 
+ 
+  .heading1 {
+    opacity: 0;
+  }
+  .section1 {
+    width: 1080px;
+    overflow: hidden;
+   justify-content: center;
+    align-items: center;
+    margin: 0px auto;
+      margin: 100px auto 20px auto; /* Adjust the top margin to move it down */
+    }
+    
+  
+ 
+  .header-logo img {
+  width: 100px; /* Adjust the size as needed */
+  height: auto;
+  padding-right: 10%;
+  
+  }  
+  
+
+
+@media screen and (max-width:768px){
+    .heading h1{
+        font-size: 45px;
+        margin-top: 30px;
+   } 
+   .hero{
+    margin: 0px;
+   }
+   .container{
+    width: 100%;
+    flex-direction: column;
+    margin: 0px;
+    padding: 0px 40px;
+   }
+   .hero-content{
+    width:100%;
+    margin: 35px opx;
+    
+   }
+   .hero-content h2{
+    font-size: 30px;
+   }
+   .hero-content p{
+    font-size: 18px;
+    margin-bottom: 20px;
+   }
+   .hero-content button{
+    font-size: 16px;
+    padding: 8px 16px;
+   }
+   .hero-image{
+    width:100%;
+   }
+   }
+ @keyframes fadeInUp{
+    0%{
+        opacity:0;
+        transform: translateY(50px);
+    }
+    100%{
+        opacity:0;
+        transform: translateY(0px);
+    }
+ }  
+ @keyframes fadeInRight{
+    0%{
+        opacity:0;
+        transform: translateX(-50px);
+    }
+    100%{
+        opacity:1;
+        transform: translateX(0px);
+    }
+ }
+
+
+ @keyframes fadeInUp{
+    0%{
+        opacity:0;
+        transform: translateY(50px);
+    }
+    100%{
+        opacity:0;
+        transform: translateY(0px);
+    }
+ }  
+ @keyframes fadeInRight{
+    0%{
+        opacity:0;
+        transform: translateX(-50px);
+    }
+    100%{
+        opacity:1;
+        transform: translateX(0px);
+    }
+ }  
+
+ 
+ footer {
+  position: relative; /* Ensure the footer is relatively positioned */
+}
+
+.tag {
+  position: absolute;
+  top: 0; /* Adjust top position as needed */
+  right: 0; /* Align to the right side */
+  margin: 20px; /* Add margin for spacing */
+}
+
+.tag h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #e6d9d9; /* Adjust color as needed */
+}
+.tag h1:hover {
+  color:darkgoldenrod;
+}
+
+#pur {
+    padding: 10px 20px; /* Adjust padding as needed */
+    font-size: 16px;
+    background-color: #5B1320; /* Background color */
+    color: white; /* Text color */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Add border radius */
+    cursor: pointer; /* Change cursor on hover */
+    transition: all 0.3s ease; /* Add transition for smooth hover effect */
+    margin-top: -200px; /* Move the button 10px to the top */
+    margin-left: 910px;
+  }
+
+  /* Hover effect */
+  #pur:hover {
+    background-color: #421b24; /* Darker background color on hover */
+  }
+  .search {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.search input[type="text"] {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+.search button {
+  padding: 8px 15px;
+  background-color: #787c78;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  border:1px solid white;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-logo">
+        <img src=" img/logo.png" alt="Your Furniture Store Logo">
+    </div>
+  
+    <div class="logo"><a href="#"><h1 style="font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif">CozyCorner</h1></a>
+    </div>
+   
+    <div class="heading">
+      <ul>
+      
+        <li><a href="index5.php" class="under">HOME</a></li>
+        <li><a href="mcat.php" class="under">CATEGORY</a></li>
+        <li><a href="about.html" class="under">ABOUT US</a></li>
+        <li><a href="contact.html" class="under">CONTACT US</a></li>
+      
+        
+          <li class="cart-icon"><a href="cart.html"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a></li>
+
+              <div class="menu-icon"><i class="fas fa-bars"></i></div>
+            </nav>
+         </ul>
+  </header>
+<br><br><br><br><br><br>
+<table>
+  <thead>
+    <tr>
+      <th>Product Name</th>
+      <th>Product Price</th>
+      <th>Quantity</th>
+      <th>Remove</th>
+    </tr>
+  </thead>
+  <tbody id="cart-table-body"></tbody>
+</table>
+
+<div id="total">Total</div>
+<a href="#" class="products_btn" onclick="checkLoginStatus('payment')">
+  <button id="pur">BUY NOW</button>
+</a>
+
+<script>
+
+        function checkLoginStatus(action, product, price) {
+            console.log("Checking login status..."); // Debugging line
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'check_login.php', true);
+            xhr.onload = function() {
+                console.log("Response received:", this.responseText); // Debugging line
+                if (this.status === 200 && this.responseText.trim() === 'logged_in') {
+                    if (action === 'payment') {
+                        window.location.href = 'payment1.html';
+                    } else if (action === 'addToCart') {
+                        addToCart(product, price);
+                    }
+                } else {
+                    alert('Please log in to continue.');
+                    window.location.href = 'login2.php';
+                }
+            };
+            xhr.send();
+        }
+
+        function addToCart(product, price) {
+            alert('Added ' + product + ' to the cart at price Rs.' + price);
+        }
+
+  window.onload = function() {
+    displayCart();
+  };
+
+  function displayCart() {
+  var cart = JSON.parse(localStorage.getItem('cart')) || [];
+  var cartCount = cart.length; // Get the count of items in the cart
+  document.querySelector('.cart-count').innerText = cartCount;
+
+  var tableBody = document.getElementById('cart-table-body');
+
+  // Clear existing rows from the table
+  tableBody.innerHTML = '';
+
+  // Populate the table with cart data
+  for (var i = 0; i < cart.length; i++) {
+    var row = tableBody.insertRow(-1);
+    var cell1 = row.insertCell(0);
+    var cell2 = row.insertCell(1);
+    var cell3 = row.insertCell(2);
+    var cell4 = row.insertCell(3);
+
+    cell1.innerHTML = cart[i].name;
+    cell2.innerHTML = 'Rs.' + cart[i].price.toFixed(2);
+    cell3.innerHTML = cart[i].quantity;
+
+    // Create a button to remove the item from the cart
+    var removeButton = document.createElement('button');
+    removeButton.innerText = 'Remove';
+    removeButton.onclick = function() {
+      // Get the row index
+      var rowIndex = this.parentNode.parentNode.rowIndex;
+
+      // Remove the item from the cart array
+      cart.splice(rowIndex - 1, 1);
+
+      // Save the updated cart data to local storage
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      // Refresh the display
+      displayCart();
+      calculateTotal();
+      updateCartCount(); // Update the cart count after removing an item
+    };
+
+    cell4.appendChild(removeButton);
+  }
+
+  // Calculate and display the total sum
+  calculateTotal();
+}
+</script>
+<br><br><br>
+          <hr>
+          <div class="moving-images">
+            
+            <img src="img/media-2.jpg" alt="Image 2">
+            <img src="img/media-3.jpg" alt="Image 3">
+            <img src="img/media-11.jpg" alt="Image 11">
+            <img src="img/media-12.jpg" alt="Image 12">
+            <img src="img/media-8.jpg" alt="Image 8">
+            <img src="img/media-6.jpg" alt="Image 6">
+            <img src="img/media-7.jpg" alt="Image 7">
+            <img src="img/media-5.jpg" alt="Image 7">
+            <img src="img/media-4.jpg" alt="Image 7">
+            <img src="img/media-10.jpg" alt="Image 7">
+            <img src="img/media-9.jpg" alt="Image 7">
+            
+            <!-- Add more images as needed -->
+          </div>
+          <br>
+          <hr>
+
+          <footer>
+            <div class="footer0">
+              <h1>COZYCORNER</h1>
+            </div>
+            <div class="footer1 ">
+              Connect with us at<div class="social-media">
+                <a href="https://www.facebook.com/Vogue/">
+                  <ion-icon name="logo-facebook"></ion-icon>
+                </a>
+                <a href="https://www.linkedin.com/company/vogue">
+                  <ion-icon name="logo-linkedin"></ion-icon>
+                </a>
+                <a href="https://www.youtube.com/@Vogue">
+                  <ion-icon name="logo-youtube"></ion-icon>
+                </a>
+                <a href="https://www.instagram.com/vogueindia/?hl=en">
+                  <ion-icon name="logo-instagram"></ion-icon>
+                </a>
+                <a href="https://twitter.com/VOGUEIndia">
+                  <ion-icon name="logo-twitter"></ion-icon>
+                </a>
+              </div>
+            </div>
+            <div class="footer2">
+              <div class="product">
+                <div class="heading">Products</div>
+                <div class="div">Sell your Products</div>
+                <div class="div">Advertise</div>
+                <div class="div">Pricing</div>
+                <div class="div">Product Buisness</div>
+          
+              </div>
+              <div class="serv">
+                <div class="heading">Services</div>
+                <div class="div">Return</div>
+                <div class="div">Cash Back</div>
+                <div class="div">Affiliate Marketing</div>
+                <div class="div">Others</div>
+              </div>
+              <div class="Company">
+                <div class="heading">Company</div>
+                <div class="div">Complaint</div>
+                <div class="div">Careers</div>
+                <div class="div">Affiliate Marketing</div>
+                <div class="div">Support</div>
+              </div>
+              <div class="Get Help">
+                <div class="heading">Get Help</div>
+                <div class="div">Help Center</div>
+                <div class="div">Privacy Policy</div>
+                <div class="div">Terms</div>
+                <div class="div">Login</div>
+              </div>
+            </div>
+            <div class="tag">
+              <h1>News letter</h1>
+             <div class="search">
+              <input type="text" placeholder="your email id">
+              <button type="submit">Subscribe</button>
+             </div>
+         </div>
+            <div class="footer3">Copyright © <h4>COZYCORNER</h4>2021-2028</div>
+          </footer>
+          <script type="module" src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons/ionicons.esm.js"></script>
+          <script nomodule="" src="https://unpkg.com/ionicons@4.5.10-0/dist/ionicons/ionicons.js"></script>
+          <script src="./ecommerce.js"></script>
+      </section> 
+      <script src="cart.js"></script>    
+</body>
+</html>

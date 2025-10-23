@@ -1,0 +1,40 @@
+.admin-panel {
+    display: flex;
+    height: 100vh;
+}
+.sidebar img{
+    width:150px;
+    height:150px;
+}
+.sidebar {
+    width: 200px;
+    background-color: #333131;
+    color: #fff;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.sidebar a {
+    color: #f5c7da;
+    text-decoration: none;
+    font-size: 20px;
+    text-align: center;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}

@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CozyCorner categories</title>
+    <link rel="stylesheet" href="mcat.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script>
+    function searchItems() {
+        // Get the value entered by the user in the search input
+        var searchText = document.getElementById("searchInput").value.toLowerCase();
+
+        // Get all the category links
+        var categoryLinks = document.getElementsByClassName("category-link");
+
+        // Loop through each category link
+        for (var i = 0; i < categoryLinks.length; i++) {
+            var categoryLink = categoryLinks[i];
+            var categoryName = categoryLink.getElementsByTagName("b")[0].innerText.toLowerCase();
+            
+            // Check if the category name contains the search text
+            if (categoryName.includes(searchText)) {
+                categoryLink.style.display = "block"; // Show the category if it matches
+            } else {
+                categoryLink.style.display = "none"; // Hide the category if it doesn't match
+            }
+        }
+    }
+</script>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <img src=" img/logo.png" alt="Your Furniture Store Logo">
+        </div>
+      
+        <div class="logo"><a href="#"><h1 style="font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif">CozyCorner</h1></a>
+        </div>
+       
+        <div class="heading">
+          <ul>
+            <li><a class="search-icon" onclick="toggleSearch()"><i class="fas fa-search"></i></a></li>
+            <li><a href="index.html" class="under">HOME</a></li>
+        <li><a href="mcat.html" class="under">CATEGORY</a></li>
+        <li><a href="about.html" class="under">ABOUT US</a></li>
+        <li><a href="contact.html" class="under">CONTACT US</a></li>
+        <li><a href="login.php" class="under">LOG IN</a></li>
+        <li><a href="register.php" class="under">SIGN IN</a></li>
+            <li><a href="cart.html" class="cart-icon" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i></a></li>
+    
+                <div class="menu-icon"><i class="fas fa-bars"></i></div>
+              </nav>
+           </ul>
+        </div>
+        
+      </header>
+      <!-- Add the search bar here -->
+<div class="search-bar" id="searchBar">
+    <!-- Your search bar HTML content goes here -->
+    <input type="text" placeholder="Search...">
+</div>
+
+    <!-- PHP code to fetch and display categories -->
+    <?php
+    // Database connection
+    $servername = "localhost";
+    $username = "root";
+    $password = "";
+    $dbname = "user_form";
+
+    // Create connection
+    $conn = new mysqli($servername, $username, $password, $dbname);
+
+    // Check connection
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Fetch categories from the database
+    $sql = "SELECT * FROM category";
+    $result = $conn->query($sql);
+    $categories = array();
+    if ($result->num_rows > 0) {
+        while($row = $result->fetch_assoc()) {
+            $categories[] = $row;
+        }
+    }
+
+    // Close connection
+    $conn->close();
+    ?>
+
+    <!-- Display categories -->
+    <div id="sidebar">
+        <div id="image-container">
+            <h3>Categories</h3>
+            <?php foreach ($categories as $category): ?>
+                <a href="#" class="category-link">
+                    <div class="category-image">
+                        <img src="<?php echo $category['image']; ?>" alt="<?php echo $category['name']; ?>">
+                    </div>
+                    <b><?php echo $category['name']; ?></b>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
+<div id="sidebar">
+  
+    <div id="image-container">
+      <h3>category</h3>
+        <a href="cat.html" class="category-link">
+          <div class="category-image">
+            <img src="img/5.jpg" alt="Category 1">
+          </div>
+        <b>Sofa set</b>
+        </a>
+        <a href="bed.html" class="category-link">
+          <div class="category-image">
+            <img src="img/cat2.jpg" alt="Category 2">
+          </div>
+          <b>Beds</b>
+        </a>
+        <a href="dtable.html" class="category-link">
+          <div class="category-image">
+            <img src="img/Dtable2.jpg" alt="Category 3">
+          </div>
+          Dinning Tables
+        </a>
+        <a href="coffee.html" class="category-link">
+          <div class="category-image">
+            <img src="img/chillary10.webp" alt="Category 4">
+          </div>
+          Coffee Tables
+        </a>
+        <a href="book.html" class="category-link">
+          <div class="category-image">
+            <img src="img/bkshelf2.jpg" alt="Category 2">
+          </div>
+          Book Shelves
+        </a>
+        <a href="tv.html" class="category-link">
+          <div class="category-image">
+            <img src="img/tv18.jpg" alt="Category 2">
+          </div>
+        TV Units
+        </a>
+        <a href="chair.html" class="category-link">
+          <div class="category-image">
+            <img src="img/chair5.webp" alt="Category 2">
+          </div>
+          Chairs
+        </a>
+        <a href="word.html" class="category-link">
+          <div class="category-image">
+            <img src="img/ward9.jpg" alt="Category 2">
+          </div>
+          Wardrobes
+        </a>
+        <a href="dress.html" class="category-link">
+          <div class="category-image">
+            <img src="img/make4.jpg" alt="Category 2">
+          </div>
+          Dressing Tables
+        </a>
+        <a href="study.html" class="category-link">
+          <div class="category-image">
+            <img src="img/stdtable2.jpg" alt="Category 2">
+          </div>
+          Study Tables
+        </a>
+        <a href="swing.html" class="category-link">
+          <div class="category-image">
+            <img src="img/j1.webp" alt="Category 2">
+          </div>
+          Swings
+        </a>
+      </a>
+      <a href="mags.html" class="category-link">
+        <div class="category-image">
+          <img src="img/mg20.jpg" alt="Category 2">
+        </div>
+        Magazine Racks
+      </a>
+    </a>
+    <a href="shoe.html" class="category-link">
+      <div class="category-image">
+        <img src="img/she1.jpg" alt="Category 2">
+      </div>
+      Shoe Racks
+    </a>
+  </a>
+  <a href="wall.html" class="category-link">
+    <div class="category-image">
+      <img src="img/ws8.webp" alt="Category 2">
+    </div>
+    Wall Shelves
+  </a>
+</a>
+<a href="recline.html" class="category-link">
+  <div class="category-image">
+    <img src="img/re31.jpg" alt="Category 2">
+  </div>
+  Recliners
+</a>
+</a>
+<a href="draw.html" class="category-link">
+  <div class="category-image">
+    <img src="img/dr19.webp" alt="Category 2">
+  </div>
+  Chest of Drawers
+</a>
+
+<a href="lap.html" class="category-link">
+  <div class="category-image">
+    <img src="img/la3.jpg" alt="Category 2">
+  </div>
+  Laptop Tables
+</a>
+<a href="cro.html" class="category-link">
+  <div class="category-image">
+    <img src="img/cr19.jpg" alt="Category 2">
+  </div>
+  Crockery Units
+</a>
+<a href="kitchen.html" class="category-link">
+  <div class="category-image">
+    <img src="img/ki20.jpg" alt="Category 2">
+  </div>
+  Kitchen Racks
+</a>
+<a href="pooja.html" class="category-link">
+  <div class="category-image">
+    <img src="img/ps30.webp" alt="Category 2">
+  </div>
+  Pooja Shelves
+</a>
+      </div>
+     </div>
+     <br><br><br><br><br>
+     <div class="arrivals">
+      <h1>All Popular Collections</h1>
+      <div class="arrive_box">
+          <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="sale.html"> <!-- Add your link here -->
+                  <img src="img/11.jpg">
+              </a>
+              </div>
+              <div class="arrive_tag">
+                  <p>Mid-century modern sofa</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                  </div>
+          </div>
+      </div>
+      <div class="arrive_card">
+        <div class="arrive_image">
+          <a href="sale.html"> <!-- Add your link here -->
+            <img src="img/r38.webp">
+        </a>
+        </div>
+        <div class="arrive_tag">
+          <p>
+            L shape corner fabric sofa
+          </p>
+          <p style="color:rgb(160, 53, 71);"><mark>Upto 10% OFF</mark>&nbsp;Limited time deal</p>
+          <p>Top home picks</p>
+            <div class="arrive_icon">
+                <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+        </div>
+        <div class="arrive_card">
+          <div class="arrive_image">
+            <a href="sale.html"> <!-- Add your link here -->
+              <img src="img/10.jpg">
+              </a>
+          </div>
+          <div class="arrive_tag">
+            <p>Sofa set with 2 arm chairs</p>
+            <p style="color:rgb(160, 53, 71);"><mark>Upto 30% OFF</mark>&nbsp;Limited time deal</p>
+            <p>Top home picks</p>
+              <div class="arrive_icon">
+                  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+              </div>
+             
+            </div>
+          </div>
+          <div class="arrive_card">
+            <div class="arrive_image">
+              <a href="sale.html"> <!-- Add your link here -->
+                <img src="img/13.jpg">
+                </a>
+            </div>
+            <div class="arrive_tag">
+              <p>Sofa cum beds</p>
+              <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+              <p>Top home picks</p>
+                <div class="arrive_icon">
+                    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star-half-alt"></i>
+              
+              </div>
+              </div>
+            </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/b1.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                
+              </div>
+              </div>
+            </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/b2.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+            
+            </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/b5.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+              
+            </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/b7.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/r35.jpg">
+                </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/dtable21.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/dtable22.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/dtable26.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/cf10.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/cf27.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/cf20.webp">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/cf29.webp">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/bkshelf.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+               </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/bkshelf1.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div>
+            </div>
+            <div class="arrive_card">
+              <div class="arrive_image">
+                <a href="your_link_here"> <!-- Add your link here -->
+                  <img src="img/bkshelf11.jpg">
+                  </a>
+              </div>
+              <div class="arrive_tag">
+                <p>Sofa cum beds</p>
+                <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                <p>Top home picks</p>
+                  <div class="arrive_icon">
+                      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star"></i>
+      <i class="fas fa-star-half-alt"></i>
+                
+                
+                </div>
+              </div> </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/bkshelf20.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/j10.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/j17.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/j19.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/j15.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/tv1.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/tv10.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/tv15.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/tv13.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/ward4.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/ward5.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/ward11.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/ward9.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/stdtable12.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/stdtable16.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/stdtable18.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/stdtable13.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/make3.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/make8.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/make6.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/make9.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/she10.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/she15.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/she18.webp">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                  
+                  
+                  </div>
+                </div>
+              </div>
+              <div class="arrive_card">
+                <div class="arrive_image">
+                  <a href="your_link_here"> <!-- Add your link here -->
+                    <img src="img/she28.jpg">
+                    </a>
+                </div>
+                <div class="arrive_tag">
+                  <p>Sofa cum beds</p>
+                  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+                  <p>Top home picks</p>
+                    <div class="arrive_icon">
+                        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star-half-alt"></i>
+                   
+      </div>
+    </div>
+  </div>
+  <div class="arrive_card">
+    <div class="arrive_image">
+      <a href="your_link_here"> <!-- Add your link here -->
+        <img src="img/ws13.jpg">
+        </a>
+    </div>
+    <div class="arrive_tag">
+      <p>Sofa cum beds</p>
+      <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+      <p>Top home picks</p>
+        <div class="arrive_icon">
+            <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+       
+</div>
+</div>
+</div>
+<div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ws17.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+   
+</div>
+</div>
+</div>
+<div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ws10.png">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+   
+</div>
+</div>
+</div>
+<div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ws3.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/cr1.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/cr10.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/cr12.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/cr14.webp">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ps4.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ps1.jpeg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ps25.jpg">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                <div class="arrive_card">
+<div class="arrive_image">
+  <a href="your_link_here"> <!-- Add your link here -->
+    <img src="img/ps26.webp">
+    </a>
+</div>
+<div class="arrive_tag">
+  <p>Sofa cum beds</p>
+  <p style="color:rgb(160, 53, 71);"><mark>Upto 20% OFF</mark>&nbsp;Limited time deal</p>
+  <p>Top home picks</p>
+    <div class="arrive_icon">
+        <i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star"></i>
+<i class="fas fa-star-half-alt"></i>
+  
+                  
+                  </div>
+                </div>
+                </div>
+                </div>
+                </div>
+                
+    <script src="mcat.js"></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* Ensures the header stays on top of other content */
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 100px;
+  width: 100%;
+  background: #5B1320;
+}
+.heading ul {
+    display: flex;
+  }
+  
+  .logo a {
+    color: white;
+    transition-duration: 1s;
+    font-weight: 10;
+    float:left; /* Float the text to the left */
+    margin-top: 5px; /* Adjust the top margin if needed */
+    margin-right: 200px;
+  }
+  .logo a:hover {
+    color:rgb(223, 106, 106);
+    transition-duration: 1s;
+  }
+  .heading ul li {
+    list-style: none;
+  }
+  .heading ul li a {
+    margin: 5px;
+    text-decoration: none;
+    color: rgb(90, 86, 86);
+    font-weight: 500;
+    position: relative;
+    color: white;
+    margin: 2px 14px;
+    font-size: 15px;}
+    .heading ul li a:active {
+  color: rgb(64, 15, 15);
+}
+.heading ul li a:hover {
+  color: rgb(243, 58, 114);
+  transition-duration: 1s;
+}
+
+.heading ul li a::before {
+  content: "";
+  height: 2px;
+  width: 0px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-color: rgb(71, 43, 43);
+  transition-duration: 1s;
+}
+.heading ul li a:hover::before {
+  width: 100%;
+  transition-duration: 1s;
+  background-color: rgb(243, 168, 7);
+}
+
+.logo a {
+  color: white;
+  font-size: 35px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.heading1 {
+    opacity: 0;
+  }
+  .section1 {
+    width: 1080px;
+    overflow: hidden;
+   justify-content: center;
+    align-items: center;
+    margin: 0px auto;
+      margin: 100px auto 20px auto; /* Adjust the top margin to move it down */
+    }
+    
+  
+  
+  
+  .header-logo img {
+  width: 100px; /* Adjust the size as needed */
+  height: auto;
+  padding-right: 10%;
+
+  }
+  .search-icon {
+    color: white;
+    font-size: 50px;
+    cursor: pointer;
+    margin-left: 10px; /* Adjust as needed */
+}
+/* Style for the search bar */
+.search-bar {
+    display: none;
+    position: absolute;
+   /* background: #5B1320; /* Same background color as header */
+    width: 300px;
+    padding: 10px;
+    box-sizing: border-box;
+    bottom: 480px;
+    left: 540px;
+  
+}
+.search-bar input[type="text"] {
+    width: calc(100% - 30px); /* Subtract padding */
+    height: 40px; /* Increase height for bigger size */
+    padding: 5px 10px; /* Adjust padding as needed */
+    border:1 px solid rgb(107, 101, 101);
+    border-radius: 5px;
+    font-size: 18px; /* Increase font size for bigger size */
+}
+
+#sidebar {
+    width: 250px;
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow-y: auto;
+}
+/* Style for the sidebar links */
+#sidebar {
+    width: 200px;
+    background-color: #fae2e2;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow-y: auto;
+}
+/* Style for the sidebar links */
+#sidebar a {
+    display: block;
+    color: #333;
+    text-decoration: none;
+    padding: 10px 0;
+    text-align: center; /* Center the icon and text */
+}
+/* Styling for the container holding the images */
+#image-container {
+   
+    justify-content: space-between;
+    margin: 20px auto;
+    max-width: 800px;
+    margin-top: 135px;
+  }
+
+  /* Styling for individual images */
+  .category-image {
+    width: 130px;
+    height: 130px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Styling for the links */
+  .category-link {
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    display: block;
+    margin-top: 5px;
+  }
+
+  .arrivals{
+    width: 100%;
+    height: 100vh;
+    margin-bottom: 35px;
+}
+.arrivals h1{
+    font-size: 25px;
+    text-align:right;
+    margin-bottom: 35px;
+    transform: translate(-64%,150%);
+    padding-top: 15px;
+ 
+}
+.arrivals h2{
+    margin-bottom: -40px;
+    transform: translate(-1%,-199%);
+}
+ 
+.arrivals .arrive_box{
+    width: 45%;
+    height:60vh;
+    margin: 8px ;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-gap: 68px 0px;
+    transform: translate(33%,10%);
+}
+.arrivals .arrive_box .arrive_card{
+    width:240px;
+   
+    text-align: center;
+    padding: 2px;
+    border: 1px solid #919191;
+    margin: auto 20px;
+    height:360px;
+}
+.arrivals .arrive_box .arrive_card:hover{
+    box-shadow:0 0 5px #5B1320;
+}
+.arrivals .arrive_box .arrive_card .arrive_image{
+    width: 230px;
+    height: 220px;
+    margin: 0 auto;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+    overflow:hidden;
+}
+
+.arrivals .arrive_box .arrive_card .arrive_image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: 0.3s;
+}
+
+.arrivals .arrive_box .arrive_card:hover .arrive_image img{
+    transform: scale(1.1);
+}
+.arrivals .arrive_box .arrive_card .arrive_tag p{
+    font-family: queen of camelot;
+    font-size: 18px;
+    margin: 8px 0;
+    transform: translate(2%,-20%);
+    font-weight: bold;
+    color:#333
+}
+.arrivals .arrive_box .arrive_card .arrive_tag  .arrive_icon{
+    color:#5B1320;
+    margin-bottom: 18px;
+    transform: translate(2%,-40%);
+    font-size: 20px;
+}
+
+
+mark {
+  background-color:  #c0435a;/* Change this to your desired highlight color */
+  color: black; /* Change this to your desired text color */
+}
+
+
+

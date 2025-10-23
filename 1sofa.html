@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CozyCorner 1 SeaterSofa</title>
+  <link rel="stylesheet" href="cat.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <script>
+    function checkLoginStatus(action, product, price) {
+        console.log("Checking login status..."); // Debugging line
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'check_login.php', true);
+        xhr.onload = function() {
+            console.log("Response received:", this.responseText); // Debugging line
+            if (this.status === 200 && this.responseText.trim() === 'logged_in') {
+                if (action === 'payment') {
+                    window.location.href = 'payment1.html';
+                } else if (action === 'addToCart') {
+                    addToCart(product, price);
+                }
+            } else {
+                alert('Please log in to continue.');
+                window.location.href = 'login2.php';
+            }
+        };
+        xhr.send();
+    }
+
+    function addToCart(product, price) {
+        alert('Added ' + product + ' to the cart at price Rs.' + price);
+    }
+</script>
+
+<body>
+    <header>
+        <div class="header-logo">
+            <img src=" img/logo.png" alt="Your Furniture Store Logo">
+        </div>
+      
+        <div class="logo"><a href="#"><h1 style="font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif">CozyCorner</h1></a>
+        </div>
+       
+        <div class="heading">
+          <ul>
+            <li><a class="search-icon" onclick="toggleSearch()"><i class="fas fa-search"></i></a></li>
+            <li><a href="index.html" class="under">HOME</a></li>
+        <li><a href="mcat.html" class="under">CATEGORY</a></li>
+        <li><a href="about.html" class="under">ABOUT US</a></li>
+        <li><a href="contact.html" class="under">CONTACT US</a></li>
+        <li><a href="login.php" class="under">LOG IN</a></li>
+        <li><a href="register.php" class="under">SIGN IN</a></li>
+          
+            <li><a href="cart.html" class="cart-icon" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i></a></li>
+    
+                <div class="menu-icon"><i class="fas fa-bars"></i></div>
+              </nav>
+           </ul>
+        </div>
+     
+      </header>
+      <!-- Add the search bar here -->
+<div class="search-bar" id="searchBar">
+    <!-- Your search bar HTML content goes here -->
+    <input type="text" placeholder="Search...">
+</div>
+   
+</head>
+<body>
+  <!-- Search bar -->
+  <center><input type="text" id="search-bar" placeholder="Search..."></center>
+
+  <!-- Image container with links -->
+  <div id="image-container">
+    <a href="1sofa.html" class="category-link">
+      <div class="category-image">
+        <img src="img/ss1.webp" alt="Category 1">
+      </div>
+      1 Seater Sofa
+    </a>
+    <a href="lsofa.html" class="category-link">
+      <div class="category-image">
+        <img src="img/ls2.jpg" alt="Category 2">
+      </div>
+      L Shape sofa
+    </a>
+    <a href="sofacum.html" class="category-link">
+      <div class="category-image">
+        <img src="img/sc3.jpg" alt="Category 3">
+      </div>
+      SofaCumBeds
+    </a>
+    <a href="3+1s.html" class="category-link">
+      <div class="category-image">
+        <img src="img/31s12.jpg" alt="Category 4">
+      </div>
+      3 Seater & 1+1 Sofa
+    </a>
+    <a href="recline.html" class="category-link">
+      <div class="category-image">
+        <img src="img/rc11.jpg" alt="Category 4">
+      </div>
+      Recliners
+    </a>
+  </div>
+  
+<br><br><br>
+<div class="products">
+
+    <div class="product">
+        <div class="product_card">
+            <div class="product_image">
+                <img src="img/ss23.jpg">
+            </div>
+            <div class="product_tag">
+                <p>sofa</p>
+                <div class="product_icon">
+                    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star-half-alt"></i>
+                </div>
+                
+                <p class="price">Rs.39,800</p>
+                
+                <a href="payment1.html" class="products_btn">Buy now</a>
+                <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+               
+            </div>
+       </div>
+       <div class="product_card">
+        <div class="product_image">
+            <img src="img/ss2.jpg">
+        </div>
+        <div class="product_tag">
+            <p>sofa</p>
+            <div class="product_icon">
+                <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+            </div>
+            
+            <p class="price">Rs.39,800</p>
+            
+            <a href="payment1.html" class="products_btn">Buy now</a>
+            <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+           
+        </div>
+   </div>
+   <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss3.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss4.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss5.webp">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss6.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss7.webp">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss8.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss9.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss10.webp">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss11.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('Sofa',39800)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss12.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss24.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss14.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss15.avif">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss25.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss17.avif">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss18.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss19.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+  <div class="product_card">
+    <div class="product_image">
+        <img src="img/ss20.jpg">
+    </div>
+    <div class="product_tag">
+        <p>sofa</p>
+        <div class="product_icon">
+            <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star"></i>
+  <i class="fas fa-star-half-alt"></i>
+        </div>
+        
+        <p class="price">Rs.39,800</p>
+        
+        <a href="payment1.html" class="products_btn">Buy now</a>
+        <button onclick="addToCart('sample Text',25.50)">Add Cart</button>
+       
+    </div>
+  </div>
+
+       <script src="cart.js"></script>
+       <script src="mcat.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Transfer Payment</title>
+    <style>
+        /* Add your styles here */
+    </style>
+</head>
+<body>
+    <h1>Bank Transfer Payment</h1>
+    <form id="bankTransferForm" method="POST" action="process_bank_transfer.php">
+        <input type="hidden" id="order_id" name="order_id" value="">
+        <label for="account_from">Account From:</label>
+        <input type="text" id="account_from" name="account_from" required>
+        <label for="account_to">Account To:</label>
+        <input type="text" id="account_to" name="account_to" required>
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" name="amount" min="0.01" step="0.01" required>
+        <label for="bank_name">Bank Name:</label>
+        <input type="text" id="bank_name" name="bank_name" required>
+        <label for="ifsc">IFSC:</label>
+        <input type="text" id="ifsc" name="ifsc" required>
+        <label for="remarks">Remarks:</label>
+        <input type="text" id="remarks" name="remarks">
+        <button type="submit">Submit Payment</button>
+    </form>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('order_id');
+            document.getElementById('order_id').value = orderId;
+        });
+    </script>
+</body>
+</html>
